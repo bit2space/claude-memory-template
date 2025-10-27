@@ -1,385 +1,389 @@
-# Claude Memory System - Universal Template
+# 🧠 Claude Memory System
 
-A complete memory system for Claude Code that maintains context across sessions through intelligent file tracking, automated logging, and structured documentation.
+> Never lose context between Claude Code sessions again.
 
-## 🎯 What Problem Does This Solve?
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Claude Code](https://img.shields.io/badge/Claude-Code-orange.svg)](https://claude.ai/code)
+[![Universal](https://img.shields.io/badge/Works%20With-Any%20Tech%20Stack-blue.svg)]()
 
-Claude Code loses context between sessions. Every time you start a new chat, Claude doesn't remember:
-- What you were working on
-- What decisions you made
-- What problems you encountered
-- What files you modified
+A complete memory system for [Claude Code](https://claude.ai/code) that maintains context across sessions through intelligent file tracking, automated logging, and structured documentation.
 
-This system solves that by creating a **persistent memory** across sessions using markdown files and automation.
+---
 
-## 🏗️ How It Works
+## 🎯 The Problem
 
-### Three Memory Files
+Every time you start a new Claude Code session:
+- ❌ You lose all context from previous conversations
+- ❌ You have to re-explain your project architecture
+- ❌ Claude doesn't remember what you decided or discovered
+- ❌ You waste 10-15 minutes getting back up to speed
 
-1. **NOW.md** (Volatile - Current Session)
-   - What you're working on RIGHT NOW
-   - Gets automatically updated as you work (via hooks)
-   - Archived at session end with timestamp
+**This gets worse** as projects grow and sessions multiply.
 
-2. **PROGRESS.md** (Semi-Permanent - Multi-Day Features)
-   - Tracks features that span multiple sessions
-   - Phase-based progress tracking
-   - Only updated manually for significant milestones
+## ✨ The Solution
 
-3. **DECISIONS.md** (Permanent - Architecture)
-   - Documents important technical decisions
-   - Explains WHY choices were made
-   - Reference for future development
+A markdown-based memory system that:
+- ✅ **Automatically tracks** every file modification via hooks
+- ✅ **Maintains session state** in human-readable files
+- ✅ **Documents decisions** with Architectural Decision Records (ADRs)
+- ✅ **Tracks multi-day features** with phase-based progress
+- ✅ **Works universally** with any tech stack (React, Python, WordPress, etc.)
+- ✅ **No dependencies** - pure bash scripts + markdown
 
-### Automation
+## 🚀 Quick Start
 
-PostToolUse hooks automatically log when you:
-- **Write** a new file
-- **Edit** an existing file
-- **Run Bash** commands
-- **Edit notebooks**
+### Installation (10 seconds)
 
-All actions logged to NOW.md with timestamps!
-
-## 📦 Installation
-
-### Quick Start
-
-1. **Copy the template to your project:**
 ```bash
-cp -r claude-memory-template/.claude /path/to/your/project/
-cp claude-memory-template/CLAUDE.md /path/to/your/project/
+# Clone this repo
+git clone https://github.com/yourusername/claude-memory-template.git
+cd claude-memory-template
+
+# Install to your project
+./install.sh /path/to/your/project
+
+# Done! 🎉
 ```
 
-2. **Make scripts executable:**
-```bash
-chmod +x /path/to/your/project/.claude/scripts/memory-checkpoint
-```
+### First Session (2 minutes)
 
-3. **Create your first NOW.md:**
 ```bash
+# 1. Navigate to your project
 cd /path/to/your/project
-cp .claude/templates/session.template.md .claude/NOW.md
+
+# 2. Edit NOW.md with your session goal
+nano .claude/NOW.md
+
+# 3. Start Claude Code and say:
+"Read .claude/NOW.md and tell me what we're working on"
 ```
 
-4. **Edit NOW.md** with your session goal
+**That's it!** Claude now has full context and will remember everything.
 
-5. **Customize CLAUDE.md** with your project details (tech stack, architecture, etc.)
+## 📸 See It In Action
 
-### Verify Installation
-
-Start Claude Code in your project and say:
+<!-- Add screenshot here -->
 ```
-Read .claude/NOW.md and tell me what we're working on
+┌─────────────────────────────────────┐
+│ ## ✅ COMPLETED                     │
+│ - [14:23] Created auth-service.ts   │ ← Automatic
+│ - [14:25] Modified database.ts      │ ← Automatic
+│ - ✅ JWT authentication working     │ ← Manual
+│                                     │
+│ ## 🔍 DISCOVERED                    │
+│ - Need Redis for refresh tokens     │
+│ - Rate limiting requires middleware │
+│                                     │
+│ ## ⏭️ NEXT                          │
+│ 1. Implement token refresh logic    │
+│ 2. Add rate limiting middleware     │
+└─────────────────────────────────────┘
 ```
 
-Claude should read your NOW.md and understand the context!
+## 🎨 Features
 
-## 📁 File Structure
+### 1. **Automatic File Tracking**
+PostToolUse hooks automatically log to NOW.md:
+```markdown
+- [14:23] Created auth.ts
+- [14:25] Modified database.js
+- [14:28] Ran npm test
+```
+
+### 2. **Three-Tier Memory System**
+
+| File | Purpose | Lifespan | Auto-Updated? |
+|------|---------|----------|---------------|
+| **NOW.md** | Current session state | 1 session | ✅ Yes |
+| **PROGRESS.md** | Multi-day features | Weeks/months | ❌ Manual |
+| **DECISIONS.md** | Architectural decisions | Permanent | ❌ Manual |
+
+### 3. **Smart Deduplication**
+5-minute window prevents spam from rapid file saves.
+
+### 4. **Universal Compatibility**
+Works with **any** tech stack:
+- ✅ JavaScript/TypeScript (React, Node.js, Next.js)
+- ✅ Python (Django, Flask, FastAPI)
+- ✅ PHP (WordPress, Laravel)
+- ✅ Ruby, Go, Rust, Java, etc.
+
+### 5. **Git-Friendly**
+Everything is plain text markdown:
+- Track in version control
+- Review in pull requests
+- Share with team members
+- No binary formats or databases
+
+### 6. **Zero Dependencies**
+- Pure bash scripts
+- Standard markdown files
+- No plugins to install
+- No API keys needed
+- Works offline
+
+### 7. **Custom Slash Commands**
+Quick workflow shortcuts via Claude Code slash commands:
+```
+/memory-start       → Start session (read NOW.md)
+/memory-checkpoint  → Update progress
+/memory-end         → Wrap up session
+/feature-start      → Plan new feature
+/doc-decision       → Add ADR
+/debug-blocker      → Document blocker
+/context-full       → Load complete context
+/commit-prep        → Pre-commit checklist
+```
+
+Type `/` in Claude Code to see all available commands!
+
+## 📚 Documentation
+
+- **[README.md](README.md)** - Comprehensive guide with examples
+- **[QUICKSTART.md](QUICKSTART.md)** - Get running in 5 minutes
+- **[prompts.md](.claude/prompts.md)** - Copy-paste command reference
+
+## 🔄 How It Works
+
+### Session Lifecycle
+
+```
+┌─────────────┐
+│ NEW SESSION │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────────────────┐
+│ 1. Claude reads         │ ◄─── Automatic
+│    CLAUDE.md            │      (project instructions)
+└──────┬──────────────────┘
+       │
+       ▼
+┌─────────────────────────┐
+│ 2. Claude reads         │ ◄─── Automatic
+│    NOW.md               │      (session context)
+└──────┬──────────────────┘
+       │
+       ▼
+┌─────────────────────────────────────┐
+│ 3. During work:                     │
+│    Write/Edit → Hook → NOW.md       │ ◄─── Automatic logging
+│                                     │
+│    Checkpoint → Manual update       │ ◄─── Manual insights
+└──────┬──────────────────────────────┘
+       │
+       ▼
+┌─────────────────────────┐
+│ 4. Session end:         │
+│    • Summary            │
+│    • Archive NOW.md     │
+│    • Prepare next       │
+└─────────────────────────┘
+```
+
+### What Gets Tracked Automatically
+
+✅ File creations (Write tool)
+✅ File edits (Edit tool)
+✅ Bash commands (Bash tool)
+✅ Notebook edits (NotebookEdit tool)
+
+### What You Add Manually
+
+✨ Important discoveries
+✨ Architectural decisions
+✨ Blockers and solutions
+✨ Feature progress milestones
+
+## 💡 Example Workflow
+
+### Day 1: Building Authentication
+
+**Session Start:**
+```
+/memory-start
+"Let's implement JWT authentication"
+```
+
+**During Work (automatic):**
+```markdown
+## ✅ COMPLETED
+- [10:15] Created auth-service.ts
+- [10:22] Modified user-model.ts
+- [10:25] Ran npm test
+```
+
+**Checkpoint (manual):**
+```
+/memory-checkpoint
+(Claude adds:)
+- ✅ COMPLETED: JWT token generation working
+- 🔍 DISCOVERED: Need Redis for refresh tokens
+- ⏭️ NEXT: Implement token refresh endpoint
+```
+
+**Session End:**
+```
+/memory-end
+```
+→ NOW.md archived to `archive/NOW-20251027-1015.md`
+
+### Day 2: Continuing Work
+
+**Session Start:**
+```
+/memory-start
+```
+
+Claude responds:
+> "I see from NOW.md that yesterday you implemented JWT authentication and discovered the need for Redis for refresh tokens. The next step is to implement the token refresh endpoint. Let's continue from there."
+
+**No re-explaining needed!** 🎉
+
+## 🆚 Comparison to Other Solutions
+
+### vs. claude-mem Plugin
+
+| Feature | Claude Memory System | claude-mem |
+|---------|---------------------|------------|
+| **Storage** | Markdown files | Database/compressed |
+| **Readability** | Human-readable | AI-compressed |
+| **Git Integration** | Native | Limited |
+| **Installation** | Copy template | Plugin install |
+| **Customization** | Full control | Plugin-defined |
+| **Privacy** | 100% local | 100% local |
+| **Dependencies** | None (bash + md) | Plugin system |
+
+**Use claude-mem if:** You want automatic, plugin-based compression
+**Use this system if:** You want human-readable, git-friendly files with full control
+
+Both are excellent - choose what fits your workflow!
+
+## 🏗️ Project Structure
 
 ```
 your-project/
 ├── .claude/
-│   ├── NOW.md                        # Current session (create from template)
-│   ├── DECISIONS.md                  # Architectural decisions
-│   ├── PROGRESS.md                   # Multi-day features
-│   ├── prompts.md                    # Optional: Quick reference prompts
+│   ├── NOW.md                    # Current session state
+│   ├── DECISIONS.md              # ADRs (Architectural Decision Records)
+│   ├── PROGRESS.md               # Multi-day feature tracking
+│   ├── prompts.md                # Optional: Command reference
 │   ├── scripts/
-│   │   ├── memory-checkpoint         # Auto-logging script
+│   │   ├── memory-checkpoint     # Auto-logging script
 │   │   └── lib/
-│   │       └── memory-utils.sh       # Shared bash functions
+│   │       └── memory-utils.sh   # Bash utilities
 │   ├── templates/
-│   │   └── session.template.md       # Template for NOW.md
-│   ├── archive/                      # Old NOW.md files (auto-generated)
-│   └── settings.local.json           # Hook configuration
+│   │   └── session.template.md   # NOW.md template
+│   ├── archive/                  # Old NOW.md files
+│   └── settings.local.json       # Hook configuration
 │
-├── CLAUDE.md                         # Instructions for Claude Code
+├── CLAUDE.md                     # Claude Code instructions
 └── [your project files]
 ```
 
-## 🚀 Usage
+## 🛠️ Customization
 
-### Starting a Session
+### Per-Project Customization
 
-```
-Read .claude/NOW.md for context. If missing, create from template.
-```
+Edit `CLAUDE.md` with your project specifics:
+- Project overview
+- Tech stack
+- Architecture details
+- Coding conventions
 
-Claude will:
-1. Read NOW.md to understand what you were working on
-2. Check COMPLETED section to see progress
-3. Look at NEXT section to know what to do
-4. Review BLOCKERS if any
+### Adding Custom Hooks
 
-### During Work (Automatic!)
-
-As you work, hooks automatically update NOW.md:
-```
-- [14:23] Created user-service.ts
-- [14:25] Modified auth-controller.ts
-- [14:28] Ran npm test
-```
-
-### Manual Checkpoints (Every 30-60 minutes)
-
-```
-Update NOW.md with progress:
-- ✅ COMPLETED: Implemented JWT authentication
-- 🔍 DISCOVERED: Need Redis for refresh tokens
-- 🚧 BLOCKERS: Waiting for OAuth credentials
+Edit `.claude/settings.local.json`:
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "YourTool",
+        "hooks": [{
+          "type": "command",
+          "command": "./.claude/scripts/your-custom-script"
+        }]
+      }
+    ]
+  }
+}
 ```
 
-### Session End
+## 🎓 Best Practices
 
-```
-Session end: Summarize progress and prepare for next session
-```
+1. **Always start with NOW.md**
+   ```
+   "Read .claude/NOW.md for context"
+   ```
 
-Claude will:
-1. Update NOW.md with final summary
-2. Document decisions in DECISIONS.md if needed
-3. Update PROGRESS.md if working on multi-day feature
-4. Archive NOW.md to `archive/NOW-YYYYMMDD-HHMMSS.md`
+2. **Checkpoint every 30-60 minutes**
+   ```
+   "Update NOW.md with progress"
+   ```
 
-## 🔧 Configuration
+3. **Document important decisions**
+   ```
+   "Add to DECISIONS.md: Why we chose PostgreSQL"
+   ```
 
-### Hooks (settings.local.json)
+4. **Track multi-day features in PROGRESS.md**
+   ```
+   "Update PROGRESS.md: User Auth - Phase 1 complete"
+   ```
 
-The template includes pre-configured hooks for:
-- ✅ Write tool → Logs "Created filename"
-- ✅ Edit tool → Logs "Modified filename"
-- ✅ Bash tool → Logs "Ran command"
-- ✅ NotebookEdit → Logs "Edited notebook filename"
+5. **End sessions clearly**
+   ```
+   "Session end: summarize progress"
+   ```
 
-**Hook Safety:** All hooks use `|| true` to never break your workflow if logging fails.
+## 🔒 Privacy & Security
 
-### Customization
-
-Edit `.claude/settings.local.json` to:
-- Add project-specific hooks
-- Configure permissions
-- Add custom automation
-
-## 📖 Documentation Files
-
-### CLAUDE.md (Required)
-- **Purpose**: Instructions for Claude Code about your project
-- **Customize**: Replace template sections with your project details
-- **Update**: When architecture changes or conventions evolve
-
-### NOW.md (Required)
-- **Purpose**: Current session state
-- **Create**: Copy from `.claude/templates/session.template.md`
-- **Update**: Automatically by hooks + manual checkpoints
-- **Lifetime**: One session (then archived)
-
-### PROGRESS.md (Optional but Recommended)
-- **Purpose**: Multi-day feature tracking
-- **Use When**: Features take 2+ sessions to complete
-- **Update**: Manually at session end when working on tracked features
-
-### DECISIONS.md (Optional but Recommended)
-- **Purpose**: Architectural decision records (ADRs)
-- **Use When**: Making significant technical decisions
-- **Update**: Manually when documenting important choices
-
-### prompts.md (Optional)
-- **Purpose**: Copy-paste prompt library for consistency
-- **Use When**: You want quick reference for common workflows
-- **Skip If**: You prefer minimal setup
-
-## 💡 Best Practices
-
-### 1. Always Start with NOW.md
-```
-"Read .claude/NOW.md for context"
-```
-Make this your first message every session!
-
-### 2. Checkpoint Every 30-60 Minutes
-Don't rely only on automation. Add discoveries and insights:
-```
-Update NOW.md:
-- 🔍 DISCOVERED: React re-renders when state changes in parent
-- 🚧 BLOCKER: Need to install Redis for caching
-```
-
-### 3. Document Decisions
-When making important choices:
-```
-Add to DECISIONS.md: Why we chose PostgreSQL over MongoDB
-```
-
-### 4. Use PROGRESS.md for Features
-If a feature spans multiple days, track it:
-```
-Update PROGRESS.md: User Auth feature - Phase 1 complete
-```
-
-### 5. Keep NEXT Section Clear
-Always end with clear next steps:
-```
-Next Session:
-1. Add password reset endpoint
-2. Test email sending
-3. Deploy to staging
-```
-
-## 🎓 Learning Path
-
-### Week 1: Essential Files Only
-- Focus on: CLAUDE.md + NOW.md
-- Goal: Get comfortable with session tracking
-
-### Week 2: Add Automation
-- Enable: PostToolUse hooks
-- Goal: See automatic logging in action
-
-### Week 3: Multi-Day Tracking
-- Add: PROGRESS.md for features
-- Goal: Track larger features across sessions
-
-### Week 4: Decision Documentation
-- Use: DECISIONS.md for architecture
-- Goal: Build institutional knowledge
-
-## 🐛 Troubleshooting
-
-### Hooks Not Working
-```bash
-# Verify script is executable
-ls -la .claude/scripts/memory-checkpoint
-
-# Should show: -rwxr-xr-x
-
-# If not, make executable:
-chmod +x .claude/scripts/memory-checkpoint
-```
-
-### NOW.md Not Getting Updated
-1. Check that NOW.md exists
-2. Verify hooks in settings.local.json
-3. Check `.claude/memory-errors.log` for errors
-
-### Script Can't Find .claude Directory
-The scripts search upward from current directory to find `.claude/`. Make sure:
-- You're inside your project directory
-- `.claude/` directory exists in project root
-
-## 🔄 Workflow Examples
-
-### Example 1: Bug Fix Session
-
-**Start:**
-```
-Read NOW.md. I need to fix login bug where users can't reset password.
-```
-
-**During work (automatic):**
-- [10:15] Modified auth-controller.ts
-- [10:22] Modified reset-password.html
-- [10:25] Ran npm test
-
-**Checkpoint:**
-```
-Update NOW.md:
-- ✅ Fixed password reset validation
-- 🔍 Found that email service was timing out
-- ⏭️ Need to add retry logic for email sending
-```
-
-**End:**
-```
-Session end. Bug fixed and deployed.
-```
-
-### Example 2: New Feature (Multi-Day)
-
-**Day 1 Start:**
-```
-Read NOW.md. Let's plan the new dashboard feature.
-```
-
-**Feature planning:**
-```
-Create PROGRESS.md entry for Dashboard Feature:
-- Phase 1: Design and mockups
-- Phase 2: API endpoints
-- Phase 3: Frontend components
-- Phase 4: Integration and testing
-```
-
-**Day 1 End:**
-```
-Session end. Phase 1 complete, API design ready.
-```
-
-**Day 2 Start:**
-```
-Read NOW.md and PROGRESS.md. Continue Dashboard feature.
-```
-
-**Day 2 End:**
-```
-Update PROGRESS.md: Phase 2 complete (API endpoints done)
-Session end.
-```
+- ✅ All data stays **100% local** on your machine
+- ✅ No cloud storage, no API calls, no telemetry
+- ✅ Add `.claude/` to `.gitignore` if handling sensitive data
+- ✅ Scripts run with user permissions only
+- ✅ Hooks use `|| true` to never break your workflow
 
 ## 🤝 Contributing
 
-Improvements welcome! Common additions:
-- Project-specific prompt templates
-- Custom automation scripts
-- Integration with other tools (Git, Jira, etc.)
+Contributions welcome! Here are some ideas:
 
-## 📝 License
+- [ ] VSCode extension for NOW.md sidebar
+- [ ] GitHub Action to include NOW.md in PR descriptions
+- [ ] Slack/Discord integration for team notifications
+- [ ] Web dashboard for visualizing session history
+- [ ] Support for additional hooks (GitCommit, Deploy, etc.)
 
-MIT - Use freely in your projects!
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE) file for details.
 
 ## 🙏 Credits
 
-Based on the memory system developed for ai-prototype-project.
-Designed to work seamlessly with Claude Code's PostToolUse hooks.
+- Inspired by the challenges of maintaining context in AI-assisted development
+- Built for the [Claude Code](https://claude.ai/code) community
+- Special thanks to everyone who provided feedback during development
+
+## 🔗 Links
+
+- **Documentation**: Full README and QUICKSTART in repo
+- **Issues**: [GitHub Issues](https://github.com/yourusername/claude-memory-template/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/yourusername/claude-memory-template/discussions)
+- **Claude Code**: https://claude.ai/code
+
+## ⭐ Star This Repo
+
+If this helped you, please star the repo! It helps others discover it.
 
 ---
 
-## Quick Reference Card
+**Ready to never lose context again?**
 
-```
-📋 ESSENTIAL COMMANDS
-
-Session Start:
-  "Read .claude/NOW.md for context"
-
-During Work:
-  [Automatic logging via hooks]
-
-Checkpoint (every 30-60 min):
-  "Update NOW.md: completed X, discovered Y, blocked by Z"
-
-Session End:
-  "Session end: summarize and prepare for next session"
-
-View Context:
-  cat .claude/NOW.md
-  cat .claude/PROGRESS.md
-  cat .claude/DECISIONS.md
-  cat .claude/prompts.md
-
-📁 FILE PURPOSES
-
-NOW.md       → What you're doing TODAY (volatile)
-PROGRESS.md  → Multi-day features (semi-permanent)
-DECISIONS.md → Why you made choices (permanent)
-prompts.md   → Quick reference (optional)
-
-🔄 WHEN TO UPDATE
-
-NOW.md:       After every significant step (automatic + manual)
-PROGRESS.md:  When starting/completing feature phases
-DECISIONS.md: When making architectural decisions
+```bash
+./install.sh /path/to/your/project
 ```
 
----
-
-**Ready to get started?** Copy the template to your project and run your first session!
+**Questions?** Open an issue or discussion - happy to help! 🚀
