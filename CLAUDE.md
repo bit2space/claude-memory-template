@@ -99,7 +99,7 @@ project-root/
 │   ├── templates/
 │   │   └── session.template.md       # Template for NOW.md
 │   ├── archive/                      # Old NOW.md files (auto-generated)
-│   └── settings.local.json           # Hook configuration
+│   └── settings.json                 # Hook configuration
 │
 ├── src/                              # [Your source code]
 ├── tests/                            # [Your tests]

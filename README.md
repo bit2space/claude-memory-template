@@ -275,7 +275,7 @@ your-project/
 │   ├── templates/
 │   │   └── session.template.md   # NOW.md template
 │   ├── archive/                  # Old NOW.md files
-│   └── settings.local.json       # Hook configuration
+│   └── settings.json             # Hook configuration
 │
 ├── CLAUDE.md                     # Claude Code instructions
 └── [your project files]
@@ -293,7 +293,7 @@ Edit `CLAUDE.md` with your project specifics:
 
 ### Adding Custom Hooks
 
-Edit `.claude/settings.local.json`:
+Edit `.claude/settings.json`:
 ```json
 {
   "hooks": {

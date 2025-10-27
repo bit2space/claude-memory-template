@@ -1,0 +1,47 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [],
+    "ask": []
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "input=$(cat); file=$(echo \"$input\" | jq -r '.parameters.file_path // empty') && if [ -f \"$(pwd)/.claude/scripts/memory-checkpoint\" ]; then ./.claude/scripts/memory-checkpoint Write \"$file\" 2>/dev/null || true; fi"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "input=$(cat); file=$(echo \"$input\" | jq -r '.parameters.file_path // empty') && if [ -f \"$(pwd)/.claude/scripts/memory-checkpoint\" ]; then ./.claude/scripts/memory-checkpoint Edit \"$file\" 2>/dev/null || true; fi"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "input=$(cat); cmd=$(echo \"$input\" | jq -r '.parameters.command // empty' | head -c 50) && if [ -f \"$(pwd)/.claude/scripts/memory-checkpoint\" ]; then ./.claude/scripts/memory-checkpoint Bash \"$cmd\" 2>/dev/null || true; fi"
+          }
+        ]
+      },
+      {
+        "matcher": "NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "input=$(cat); file=$(echo \"$input\" | jq -r '.parameters.notebook_path // empty') && if [ -f \"$(pwd)/.claude/scripts/memory-checkpoint\" ]; then ./.claude/scripts/memory-checkpoint NotebookEdit \"$file\" 2>/dev/null || true; fi"
+          }
+        ]
+      }
+    ]
+  }
+}
