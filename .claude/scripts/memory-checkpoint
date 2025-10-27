@@ -1,0 +1,85 @@
+#!/bin/bash
+
+# Memory Checkpoint Script
+# Automatically logs tool usage to .claude/NOW.md
+# Called by PostToolUse hooks in Claude Code
+
+# Get script directory
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Source utility library
+source "$SCRIPT_DIR/lib/memory-utils.sh"
+
+# Exit silently if NOW.md doesn't exist yet
+if ! now_exists; then
+    exit 0
+fi
+
+# Get tool information from Claude Code hook environment
+# Claude Code hooks pass tool information via stdin as JSON
+# For now, we'll use a simpler approach with command line args or env vars
+
+TOOL_NAME="${1:-}"
+FILE_PATH="${2:-}"
+
+# Skip if no tool name provided
+if [[ -z "$TOOL_NAME" ]]; then
+    exit 0
+fi
+
+# Filter: Only log meaningful write operations
+# Skip readonly operations like Read, Grep, Glob, WebFetch
+case "$TOOL_NAME" in
+    Read|Grep|Glob|WebFetch|WebSearch|AskUserQuestion|Task)
+        # Readonly operations - skip
+        exit 0
+        ;;
+    Write|Edit|NotebookEdit)
+        # File operations - proceed
+        ;;
+    Bash)
+        # Log bash commands
+        ;;
+    *)
+        # Unknown tool - skip for now
+        exit 0
+        ;;
+esac
+
+# Build action description
+ACTION_VERB=$(get_action_verb "$TOOL_NAME")
+
+if [[ -n "$FILE_PATH" ]]; then
+    # File operation
+    FILENAME=$(basename "$FILE_PATH")
+
+    # Check for recent duplicate
+    if is_recent_duplicate "$FILE_PATH" 5; then
+        # Same file was modified within last 5 minutes - skip to reduce noise
+        exit 0
+    fi
+
+    ACTION_DESC="$ACTION_VERB $FILENAME"
+
+    # Add to related files
+    add_related_file "$FILE_PATH" 2>/dev/null || {
+        log_error "Failed to add related file: $FILE_PATH"
+    }
+else
+    # Non-file operation (e.g., Bash command)
+    ACTION_DESC="$ACTION_VERB command"
+fi
+
+# Log the action
+log_action "$ACTION_DESC" 2>/dev/null || {
+    log_error "Failed to log action: $ACTION_DESC"
+    exit 1
+}
+
+# Update last updated timestamp
+update_last_updated 2>/dev/null || {
+    log_error "Failed to update timestamp"
+}
+
+# Exit silently (success)
+exit 0
